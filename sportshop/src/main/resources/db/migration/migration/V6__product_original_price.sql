@@ -1,0 +1,1 @@
+ALTER TABLE products ADD COLUMN original_price NUMERIC(12,0);

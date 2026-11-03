@@ -1,0 +1,552 @@
+
+/* =====================================
+   SPORTSHOP — SPORTY POP COLLECTION
+   ===================================== */
+
+.sportshop-vibe {
+  --pop-blue: #3666f5;
+  --pop-purple: #8957ee;
+  --pop-pink: #fa4e9b;
+  --pop-orange: #ff974f;
+  --pop-green: #00bb94;
+  --pop-ink: #20233b;
+  --pop-muted: #747a92;
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  padding-bottom: 70px;
+  color: var(--pop-ink);
+  background:
+    radial-gradient(circle at 5% 5%, #e6dfff 0, transparent 28%),
+    radial-gradient(circle at 95% 15%, #ffe0ed 0, transparent 26%),
+    radial-gradient(circle at 60% 70%, #e1f8ff 0, transparent 35%),
+    #f8f9ff;
+}
+
+/* BREADCRUMB */
+
+.sportshop-vibe .crumbs {
+  padding: 23px 5%;
+  font-size: 13px;
+  font-weight: 700;
+  color: #7e83a0;
+}
+
+.sportshop-vibe .crumbs a {
+  color: var(--pop-purple);
+  text-decoration: none;
+}
+
+/* HERO BANNER */
+
+.sportshop-vibe .banner {
+  position: relative;
+  overflow: hidden;
+  margin: 0 4% 35px;
+  padding: 60px 55px;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 85% 10%, #ff8fbd 0, transparent 30%),
+    radial-gradient(circle at 80% 100%, #ffc07d 0, transparent 35%),
+    linear-gradient(120deg, #4859e8, #8b59ef 58%, #e66ba8);
+  box-shadow: 0 20px 45px rgba(110,91,216,.2);
+}
+
+.sportshop-vibe .banner::before {
+  content: "SPORT";
+  position: absolute;
+  right: -12px;
+  bottom: -55px;
+  font-size: clamp(100px, 15vw, 230px);
+  font-weight: 1000;
+  font-style: italic;
+  letter-spacing: -12px;
+  color: rgba(255,255,255,.10);
+  pointer-events: none;
+}
+
+.sportshop-vibe .banner::after {
+  content: "✦";
+  position: absolute;
+  top: 12px;
+  right: 12%;
+  font-size: 90px;
+  color: rgba(255,255,255,.25);
+  animation: popFloat 5s ease-in-out infinite;
+}
+
+.sportshop-vibe .banner h1 {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 0 15px;
+  font-size: clamp(32px, 4vw, 58px);
+  line-height: 1.08;
+  font-weight: 950;
+  letter-spacing: -1.5px;
+  color: white;
+  text-shadow: 0 3px 15px rgba(0,0,0,.08);
+}
+
+.sportshop-vibe .banner p {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #fff;
+  opacity: .95;
+}
+
+/* MAIN LAYOUT */
+
+.sportshop-vibe .shoplayout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  margin: 0 4%;
+}
+
+.sportshop-vibe .shoplayout > * {
+  min-width: 0;
+}
+
+/* FILTER SIDEBAR */
+
+.sportshop-vibe .filters {
+  overflow: hidden;
+  padding: 22px 20px;
+  border: 1px solid rgba(180,177,235,.25);
+  border-radius: 26px;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 12px 35px rgba(77,77,140,.09);
+  backdrop-filter: blur(16px);
+}
+
+.sportshop-vibe .filters .fg {
+  padding: 19px 0;
+  border-bottom: 1px solid #edf0fb;
+}
+
+.sportshop-vibe .filters .fg:last-child {
+  border-bottom: 0;
+}
+
+.sportshop-vibe .filters h4 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 15px;
+  font-size: 14px;
+  font-weight: 850;
+  color: #30304e;
+}
+
+.sportshop-vibe .filters h4::before {
+  content: "";
+  width: 7px;
+  height: 19px;
+  flex-shrink: 0;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #ff75a8, #7c5bfa);
+}
+
+/* FILTER OPTIONS */
+
+.sportshop-vibe .filters .opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 11px 12px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: transparent;
+  color: #565b76;
+  font-size: 13px;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+  transition: all .22s ease;
+}
+
+.sportshop-vibe .filters .opt:hover {
+  transform: translateX(3px);
+  background: #f2eeff;
+  color: #7554d8;
+}
+
+.sportshop-vibe .filters .opt.on {
+  border-color: #ded2ff;
+  background: linear-gradient(100deg, #f0eaff, #fff0f7);
+  color: #7545d8;
+  font-weight: 850;
+}
+
+.sportshop-vibe .filters .cb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border: 2px solid #d1d3e6;
+  border-radius: 6px;
+  background: white;
+}
+
+.sportshop-vibe .filters .opt.on .cb {
+  border-color: #835af0;
+  background: #835af0;
+}
+
+.sportshop-vibe .filters .opt.on .cb::after {
+  content: "✓";
+  font-size: 12px;
+  font-weight: 900;
+  color: white;
+}
+
+/* SIZE BUTTONS */
+
+.sportshop-vibe .filters .sizes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sportshop-vibe .filters .sz {
+  min-height: 42px;
+  padding: 8px 3px;
+  border: 1.5px solid #e4e5f1;
+  border-radius: 12px;
+  background: #fafaff;
+  color: #555b75;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.sportshop-vibe .filters .sz:hover {
+  transform: translateY(-3px);
+  border-color: #a18bfa;
+  background: #f1edff;
+  color: #7554d8;
+}
+
+.sportshop-vibe .filters .sz.on {
+  border-color: transparent;
+  background: linear-gradient(135deg, #7856ef, #d06de9);
+  color: white;
+  box-shadow: 0 5px 13px rgba(137,87,238,.25);
+}
+
+/* COLOR SWATCHES */
+
+.sportshop-vibe .filters .sw {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #d9dcea;
+}
+
+/* MORE BUTTON */
+
+.sportshop-vibe .filters .more {
+  display: block;
+  margin: 8px auto 0;
+  border: 0;
+  background: none;
+  color: #8756e8;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* FILTER ACTIONS */
+
+.sportshop-vibe .filters .btn.ghost {
+  margin-top: 16px;
+  border: 1px solid #ffd3e5;
+  border-radius: 13px;
+  background: #fff0f6;
+  color: #db4b87;
+  font-weight: 800;
+}
+
+.sportshop-vibe .filters .btn.ghost:hover {
+  background: #ffe2ee;
+}
+
+/* PRODUCT TOOLBAR */
+
+.sportshop-vibe .between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 23px;
+  padding: 19px 22px;
+  border: 1px solid rgba(220,219,245,.65);
+  border-radius: 19px;
+  background: rgba(255,255,255,.95);
+  box-shadow: 0 6px 25px rgba(95,89,155,.06);
+}
+
+.sportshop-vibe .between b {
+  font-size: 15px;
+  font-weight: 850;
+  color: #5750a0;
+}
+
+.sportshop-vibe .between select {
+  max-width: 230px;
+  padding: 11px 15px;
+  border: 1px solid #e3dafa;
+  border-radius: 12px;
+  background: #f9f6ff;
+  color: #5d4b96;
+  font-weight: 750;
+  outline: none;
+  cursor: pointer;
+}
+
+/* PRODUCT GRID */
+
+.sportshop-vibe .grid.g3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* PRODUCT CARDS */
+
+.sportshop-vibe .pcard {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid #eeebfa;
+  border-radius: 23px;
+  background: white;
+  box-shadow: 0 10px 30px rgba(79,72,144,.08);
+  transition:
+    transform .28s ease,
+    box-shadow .28s ease,
+    border-color .28s ease;
+}
+
+.sportshop-vibe .pcard:hover {
+  transform: translateY(-8px);
+  border-color: #d7c5ff;
+  box-shadow: 0 20px 40px rgba(114,87,188,.17);
+}
+
+.sportshop-vibe .pcard .pimg {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 35%, #fff 0, #f2edff 100%);
+}
+
+.sportshop-vibe .pcard .pimg img {
+  width: 100%;
+  transition: transform .45s ease;
+}
+
+.sportshop-vibe .pcard:hover .pimg img {
+  transform: scale(1.07);
+}
+
+.sportshop-vibe .pcard:nth-child(4n + 2) .pimg {
+  background: linear-gradient(140deg, #fff1f6, #ffe8ee);
+}
+
+.sportshop-vibe .pcard:nth-child(4n + 3) .pimg {
+  background: linear-gradient(140deg, #e8f7ff, #e8eaff);
+}
+
+.sportshop-vibe .pcard:nth-child(4n + 4) .pimg {
+  background: linear-gradient(140deg, #fff4df, #ffeadc);
+}
+
+.sportshop-vibe .pcard .pbody {
+  padding: 19px;
+}
+
+.sportshop-vibe .pcard .pname {
+  display: -webkit-box;
+  min-height: 43px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-weight: 800;
+  line-height: 1.5;
+  color: #2d304b;
+  text-decoration: none;
+}
+
+.sportshop-vibe .pcard .pricebox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 13px 0;
+}
+
+.sportshop-vibe .pcard .price {
+  color: #ed4583;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.sportshop-vibe .pcard .oldprice {
+  color: #a6a8b8;
+}
+
+.sportshop-vibe .pcard .offtag {
+  padding: 4px 7px;
+  border-radius: 7px;
+  background: #fff0e5;
+  color: #e67830;
+  font-weight: 850;
+}
+
+/* PRODUCT BUTTON */
+
+.sportshop-vibe .pcard .btn.sm {
+  padding: 12px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #7756ee, #e45aaf);
+  color: white;
+  font-weight: 800;
+  box-shadow: 0 6px 15px rgba(151,87,210,.19);
+  transition: all .2s ease;
+}
+
+.sportshop-vibe .pcard .btn.sm:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(151,87,210,.32);
+}
+
+/* FAVORITES */
+
+.sportshop-vibe .pcard .wishlink {
+  color: #c65091;
+  font-weight: 750;
+}
+
+.sportshop-vibe .pcard .wishlink:hover {
+  color: #f0428c;
+}
+
+/* BADGES */
+
+.sportshop-vibe .pcard .hot,
+.sportshop-vibe .pcard .new-badge {
+  border-radius: 9px;
+  background: linear-gradient(120deg, #ff6c78, #ff9a53);
+  color: white;
+  box-shadow: 0 5px 12px rgba(255,108,120,.2);
+}
+
+/* PAGINATION */
+
+.sportshop-vibe .pagination button {
+  border-radius: 11px;
+  transition: all .2s ease;
+}
+
+.sportshop-vibe .pagination button:hover {
+  transform: translateY(-2px);
+}
+
+/* ANIMATION */
+
+@keyframes popFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+
+  50% {
+    transform: translateY(-13px) rotate(8deg);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .sportshop-vibe .shoplayout {
+    grid-template-columns: 245px minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .sportshop-vibe .grid.g3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .sportshop-vibe .banner {
+    margin: 0 15px 22px;
+    padding: 38px 25px;
+    border-radius: 22px;
+  }
+
+  .sportshop-vibe .banner h1 {
+    font-size: 32px;
+  }
+
+  .sportshop-vibe .shoplayout {
+    display: block;
+    margin: 0 15px;
+  }
+
+  .sportshop-vibe .filters {
+    margin-bottom: 22px;
+  }
+
+  .sportshop-vibe .grid.g3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .sportshop-vibe .pcard {
+    border-radius: 16px;
+  }
+
+  .sportshop-vibe .pcard .pbody {
+    padding: 12px;
+  }
+
+  .sportshop-vibe .pcard .price {
+    font-size: 15px;
+  }
+
+  .sportshop-vibe .between {
+    padding: 13px;
+  }
+}
+
+@media (max-width: 420px) {
+  .sportshop-vibe .grid.g3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sportshop-vibe *,
+  .sportshop-vibe *::before,
+  .sportshop-vibe *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,741 @@
+
+/* =========================================
+   SPORTSHOP - SPORTY GLOW 2026
+   ========================================= */
+
+.cs-home-glow {
+  --glow-ink: #292044;
+  --glow-violet: #7d55ec;
+  --glow-pink: #ed6cb2;
+  --glow-blue: #6aa7f6;
+  --glow-mint: #a3e9dd;
+
+  background:
+    radial-gradient(
+      ellipse at 10% 18%,
+      #e9dfffaa,
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 95% 50%,
+      #d9f6ffaa,
+      transparent 35%
+    ),
+    linear-gradient(
+      180deg,
+      #fcfaff,
+      #f8f6ff 50%,
+      #fff9fd
+    );
+
+  overflow: hidden;
+}
+
+.cs-home-glow .cs-shell {
+  width: min(1340px, calc(100% - 48px));
+}
+
+/* ========== HERO ========== */
+
+.cs-home-glow .cs-hero-slider {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #20184c;
+}
+
+.cs-home-glow .cs-hero-slider::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: radial-gradient(
+    ellipse at 83% 35%,
+    #ef8be92b,
+    transparent 34%
+  );
+}
+
+.cs-home-glow .cs-slide-overlay {
+  background: linear-gradient(
+    90deg,
+    #120d34e8 0%,
+    #2c196abf 35%,
+    #63359c66 70%,
+    #29195226 100%
+  );
+}
+
+.cs-home-glow .cs-slide-active .cs-slide-image {
+  animation: glowHeroZoom 6s ease-out both;
+  filter: saturate(1.18) contrast(1.04);
+}
+
+.cs-home-glow .cs-slide-content {
+  z-index: 4;
+}
+
+.cs-home-glow .cs-slide-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 15px;
+  border: 1px solid #ffffff70;
+  border-radius: 99px;
+  background: #ffffff20;
+  backdrop-filter: blur(12px);
+  color: white;
+  letter-spacing: .14em;
+}
+
+.cs-home-glow .cs-slide-content h1 {
+  font-size: clamp(65px, 9vw, 145px);
+  line-height: .85;
+  letter-spacing: -.045em;
+  color: white;
+  text-shadow: 0 15px 45px #1a0a3c77;
+}
+
+.cs-home-glow .cs-slide-content h1 em {
+  font-style: normal;
+  background: linear-gradient(
+    90deg,
+    #fff,
+    #f5b3e9 42%,
+    #a6caff
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cs-home-glow .cs-slide-content p {
+  color: #f6efff;
+  max-width: 510px;
+  line-height: 1.8;
+}
+
+.cs-home-glow .cs-slide-button {
+  border: 1px solid #ffffff80;
+  border-radius: 99px;
+  background: linear-gradient(
+    110deg,
+    #a86aff,
+    #ed72b2 65%,
+    #ffb77e
+  );
+  color: white !important;
+  box-shadow: 0 12px 35px #8b3fe35e;
+  transition:
+    transform .25s,
+    box-shadow .25s;
+}
+
+.cs-home-glow .cs-slide-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px #e65bba6b;
+}
+
+.cs-home-glow .cs-slider-arrow {
+  border: 1px solid #ffffff77;
+  background: #ffffff26;
+  backdrop-filter: blur(12px);
+  color: white;
+  transition:
+    background .2s,
+    transform .2s;
+}
+
+.cs-home-glow .cs-slider-arrow:hover {
+  background: #b16cf0b8;
+  transform: scale(1.08);
+}
+
+.cs-home-glow .cs-slider-dots button {
+  transition:
+    width .25s,
+    background .25s;
+}
+
+.cs-home-glow .cs-slider-dots button.active {
+  background: #f5a4e1;
+}
+
+/* ========== MARQUEE ========== */
+
+.cs-glow-marquee {
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    #7a58eb,
+    #b968e9,
+    #ed82bc,
+    #6c8cf6
+  );
+  color: white;
+  box-shadow: 0 8px 30px #a76fe348;
+}
+
+.cs-glow-marquee-inner {
+  display: flex;
+  width: max-content;
+  gap: 65px;
+  padding: 13px 24px;
+  animation: glowMarquee 25s linear infinite;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .19em;
+}
+
+/* ========== BENEFITS ========== */
+
+.cs-home-glow .cs-premium-benefits {
+  background: #ffffffc9;
+  border-bottom: 1px solid #ede4fb;
+  backdrop-filter: blur(15px);
+}
+
+.cs-home-glow .cs-benefits-inner {
+  min-height: 75px;
+}
+
+.cs-home-glow .cs-benefits-inner span {
+  color: #554676;
+  font-weight: 850;
+  letter-spacing: .04em;
+}
+
+.cs-home-glow .cs-benefits-inner b {
+  color: #b35be7;
+  font-size: 20px;
+}
+
+/* ========== SECTION HEADINGS ========== */
+
+.cs-home-glow .cs-section {
+  padding-top: 90px;
+  padding-bottom: 20px;
+}
+
+.cs-home-glow .cs-premium-heading {
+  margin-bottom: 30px;
+}
+
+.cs-home-glow .cs-premium-heading .cs-eyebrow {
+  color: #8b5ce9;
+  font-size: 11px;
+  letter-spacing: .19em;
+}
+
+.cs-home-glow .cs-premium-heading .cs-eyebrow::before {
+  background: linear-gradient(
+    90deg,
+    #a06bfa,
+    #f28bc1
+  );
+}
+
+.cs-home-glow .cs-premium-heading h2 {
+  color: var(--glow-ink);
+  font-size: clamp(36px, 4.2vw, 59px);
+  letter-spacing: -.03em;
+  line-height: 1.05;
+}
+
+.cs-home-glow .cs-premium-heading p {
+  color: #7c7391;
+  font-size: 14px;
+}
+
+.cs-home-glow .cs-premium-heading > a {
+  border: 1px solid #e3d4ff;
+  border-radius: 99px;
+  padding: 12px 19px;
+  color: #8053d6;
+  background: white;
+  box-shadow: 0 6px 20px #8768cb14;
+  text-decoration: none;
+  transition:
+    transform .2s,
+    background .2s;
+}
+
+.cs-home-glow .cs-premium-heading > a:hover {
+  transform: translateY(-3px);
+  background: #f2eaff;
+  color: #7349d7;
+}
+
+/* ========== CATEGORIES ========== */
+
+.cs-glow-intro {
+  font-size: 11px;
+  color: #8e80a5;
+  font-weight: 800;
+  letter-spacing: .13em;
+  margin-bottom: 18px;
+}
+
+.cs-glow-intro span {
+  color: #d96ab6;
+}
+
+.cs-home-glow .cs-category-grid {
+  gap: 20px;
+}
+
+.cs-home-glow .cs-premium-category {
+  height: 390px;
+  border-radius: 27px;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 14px 35px #55419a22;
+  border: 2px solid #ffffffa8;
+  transition:
+    transform .3s,
+    box-shadow .3s;
+}
+
+.cs-home-glow .cs-premium-category:nth-child(1) {
+  background: #6b4bd7;
+}
+
+.cs-home-glow .cs-premium-category:nth-child(2) {
+  background: #e58bb4;
+}
+
+.cs-home-glow .cs-premium-category:nth-child(3) {
+  background: #72a7e8;
+}
+
+.cs-home-glow .cs-premium-category:nth-child(4) {
+  background: #63c5b8;
+}
+
+.cs-home-glow .cs-premium-category:hover {
+  transform: translateY(-10px) rotate(-.5deg);
+  box-shadow: 0 26px 55px #624a9a44;
+}
+
+.cs-home-glow .cs-premium-category img {
+  transition:
+    transform .65s,
+    filter .65s;
+  filter: saturate(1.12);
+}
+
+.cs-home-glow .cs-premium-category:hover img {
+  transform: scale(1.1);
+  filter: saturate(1.25);
+}
+
+.cs-home-glow .cs-category-gradient {
+  background: linear-gradient(
+    180deg,
+    #30245b26,
+    transparent 35%,
+    #211644df 100%
+  );
+}
+
+.cs-home-glow .cs-category-number {
+  background: #ffffff33;
+  border: 1px solid #ffffffa8;
+  backdrop-filter: blur(12px);
+  border-radius: 99px;
+}
+
+.cs-home-glow .cs-category-copy {
+  padding: 27px;
+}
+
+.cs-home-glow .cs-category-copy strong {
+  font-size: clamp(28px, 2.7vw, 41px);
+  text-shadow: 0 5px 20px #140b4080;
+}
+
+.cs-home-glow .cs-category-explore {
+  border-bottom: 2px solid #ffb9dd;
+}
+
+/* ========== PRODUCT CARDS ========== */
+
+.cs-home-glow .cs-premium-products {
+  position: relative;
+}
+
+.cs-home-glow .cs-premium-products::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: #e4c8ff77;
+  filter: blur(80px);
+  left: -160px;
+  top: 40px;
+  pointer-events: none;
+}
+
+.cs-home-glow .cs-product-grid {
+  gap: 22px;
+}
+
+.cs-home-glow .cs-product-grid .pcard {
+  border: 1px solid #eee5ff;
+  border-radius: 24px;
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 12px 30px #5d4a9714;
+  transition:
+    transform .3s,
+    box-shadow .3s,
+    border-color .3s;
+}
+
+.cs-home-glow .cs-product-grid .pcard:nth-child(4n + 1) {
+  background: #f9f2ff;
+}
+
+.cs-home-glow .cs-product-grid .pcard:nth-child(4n + 2) {
+  background: #fff0f6;
+}
+
+.cs-home-glow .cs-product-grid .pcard:nth-child(4n + 3) {
+  background: #edf7ff;
+}
+
+.cs-home-glow .cs-product-grid .pcard:nth-child(4n + 4) {
+  background: #effbf5;
+}
+
+.cs-home-glow .cs-product-grid .pcard:hover {
+  transform: translateY(-9px);
+  border-color: #c9b5fa;
+  box-shadow: 0 25px 50px #7050b52e;
+}
+
+.cs-home-glow .cs-product-grid .pcard .pimg {
+  border-radius: 18px 18px 8px 8px;
+  overflow: hidden;
+}
+
+.cs-home-glow .cs-product-grid .pcard .pimg img {
+  transition: transform .45s;
+}
+
+.cs-home-glow .cs-product-grid .pcard:hover .pimg img {
+  transform: scale(1.07);
+}
+
+.cs-home-glow .cs-product-grid .pcard .pname {
+  color: #332951;
+  font-weight: 850;
+}
+
+.cs-home-glow .cs-product-grid .pcard .price {
+  color: #e15b9c !important;
+  font-weight: 900;
+}
+
+/* ========== FEATURE BANNER ========== */
+
+.cs-glow-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  padding-top: 40px;
+  color: #ac75e7;
+  font-weight: 900;
+  letter-spacing: .23em;
+  font-size: 12px;
+}
+
+.cs-glow-divider::before,
+.cs-glow-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d5b8f9
+  );
+}
+
+.cs-glow-divider::after {
+  background: linear-gradient(
+    90deg,
+    #d5b8f9,
+    transparent
+  );
+}
+
+.cs-home-glow .cs-premium-feature {
+  margin-top: 80px;
+  min-height: 450px;
+  background: linear-gradient(
+    125deg,
+    #3e2c9e,
+    #9057e4 60%,
+    #e979b3
+  );
+  position: relative;
+  overflow: hidden;
+}
+
+.cs-home-glow .cs-premium-feature::after {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  border: 1px solid #ffffff40;
+  right: -100px;
+  top: -160px;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 75px #ffffff0a,
+    0 0 0 150px #ffffff09;
+}
+
+.cs-home-glow .cs-premium-feature .cs-feature-image {
+  min-height: 450px;
+  filter: saturate(1.1);
+}
+
+.cs-home-glow .cs-premium-feature .cs-feature-content {
+  z-index: 1;
+}
+
+.cs-home-glow .cs-premium-feature .cs-feature-content > span {
+  color: #f9c6e9;
+}
+
+.cs-home-glow .cs-premium-feature h2 {
+  color: white;
+  font-size: clamp(55px, 6vw, 92px);
+  text-shadow: 0 10px 35px #32156d44;
+}
+
+.cs-home-glow .cs-premium-feature p {
+  color: #fff1fc;
+}
+
+.cs-home-glow .cs-premium-feature .cs-button {
+  border-radius: 99px;
+  background: white;
+  color: #7045ce !important;
+  box-shadow: 0 12px 35px #32156d30;
+}
+
+/* ========== LEAGUES ========== */
+
+.cs-home-glow .cs-league-logo-grid {
+  gap: 20px;
+}
+
+.cs-home-glow .cs-premium-league {
+  border: 1px solid #e9dff7;
+  border-radius: 24px;
+  background: linear-gradient(
+    145deg,
+    #fff,
+    #f7f2ff
+  );
+  box-shadow: 0 12px 30px #6b50b512;
+  transition:
+    transform .25s,
+    box-shadow .25s;
+}
+
+.cs-home-glow .cs-premium-league:nth-child(3n + 2) {
+  background: linear-gradient(
+    145deg,
+    #fff,
+    #fef0f8
+  );
+}
+
+.cs-home-glow .cs-premium-league:nth-child(3n + 3) {
+  background: linear-gradient(
+    145deg,
+    #fff,
+    #edf8ff
+  );
+}
+
+.cs-home-glow .cs-premium-league:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 38px #6b50b52b;
+}
+
+/* ========== ACCESSORIES ========== */
+
+.cs-home-glow .cs-premium-accessories .cs-premium-accessory {
+  border: 1px solid #eee1fb;
+  border-top: 4px solid #ac7aed;
+  border-radius: 22px;
+  background: linear-gradient(
+    160deg,
+    #fff,
+    #f8f2ff
+  );
+  box-shadow: 0 12px 30px #624b9a12;
+  transition: transform .2s;
+}
+
+.cs-home-glow
+.cs-premium-accessories
+.cs-premium-accessory:nth-child(2n) {
+  background: linear-gradient(
+    160deg,
+    #fff,
+    #eff8ff
+  );
+  border-top-color: #80b2ee;
+}
+
+.cs-home-glow
+.cs-premium-accessories
+.cs-premium-accessory:hover {
+  transform: translateY(-5px);
+}
+
+.cs-home-glow
+.cs-premium-accessories
+.cs-premium-accessory h3 {
+  color: #694bc2;
+}
+
+.cs-home-glow
+.cs-premium-accessories
+.cs-premium-accessory a {
+  color: #544b70;
+  border-bottom-color: #e7ddf4;
+}
+
+.cs-home-glow
+.cs-premium-accessories
+.cs-premium-accessory a:hover {
+  color: #a35bd6;
+}
+
+/* ========== ANIMATIONS ========== */
+
+@keyframes glowHeroZoom {
+  from {
+    transform: scale(1.065);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes glowMarquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ========== RESPONSIVE ========== */
+
+@media (max-width: 1050px) {
+  .cs-home-glow .cs-premium-category {
+    height: 315px;
+  }
+
+  .cs-home-glow .cs-category-grid {
+    gap: 12px;
+  }
+
+  .cs-home-glow .cs-product-grid {
+    gap: 13px;
+  }
+}
+
+@media (max-width: 760px) {
+  .cs-home-glow .cs-shell {
+    width: calc(100% - 30px);
+  }
+
+  .cs-home-glow .cs-section {
+    padding-top: 58px;
+  }
+
+  .cs-home-glow .cs-premium-heading h2 {
+    font-size: clamp(29px, 8vw, 42px);
+  }
+
+  .cs-home-glow .cs-premium-category {
+    height: 250px;
+    border-radius: 18px;
+  }
+
+  .cs-home-glow .cs-category-copy {
+    padding: 15px;
+  }
+
+  .cs-home-glow .cs-category-copy strong {
+    font-size: 27px;
+  }
+
+  .cs-home-glow .cs-product-grid .pcard {
+    border-radius: 17px;
+  }
+
+  .cs-home-glow .cs-premium-feature {
+    margin-top: 55px;
+  }
+
+  .cs-home-glow .cs-premium-feature .cs-feature-image {
+    min-height: 240px;
+  }
+
+  .cs-glow-divider {
+    font-size: 9px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 450px) {
+  .cs-home-glow .cs-premium-category {
+    height: 200px;
+  }
+
+  .cs-home-glow .cs-category-copy strong {
+    font-size: 23px;
+  }
+
+  .cs-home-glow .cs-slide-content h1 {
+    font-size: clamp(53px, 14vw, 76px);
+  }
+
+  .cs-home-glow .cs-slide-kicker {
+    font-size: 9px;
+  }
+
+  .cs-home-glow .cs-premium-heading > a {
+    padding: 8px 10px;
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-glow-marquee-inner,
+  .cs-home-glow .cs-slide-active .cs-slide-image {
+    animation: none !important;
+  }
+
+  .cs-home-glow * {
+    scroll-behavior: auto;
+  }
+}

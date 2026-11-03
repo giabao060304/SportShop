@@ -1,0 +1,32 @@
+node_modules
+dist
+.env
+.env.local
+# React / Vite
+node_modules/
+dist/
+.vite/
+.env
+.env.*
+!.env.example
+
+# Spring Boot / Java
+target/
+*.class
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# System
+.DS_Store
+Thumbs.db
+
+# Secrets
+application-local.properties
+application-local.yml
+application-secret.properties
+*.pem
+*.key

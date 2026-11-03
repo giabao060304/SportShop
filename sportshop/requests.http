@@ -1,0 +1,280 @@
+@host = http://localhost:8080
+
+### 1. Đăng ký
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "an@mail.com",
+  "password": "12345678",
+  "fullName": "Trần Văn An",
+  "phone": "0901234567"
+}
+
+### 2. Đăng nhập khách
+# @name login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "an@mail.com", "password": "12345678" }
+
+### Lưu token để dùng bên dưới
+@token = {{login.response.body.token}}
+
+### 3. Xem hồ sơ
+GET {{host}}/api/users/me
+Authorization: Bearer {{token}}
+
+### 4. Thêm địa chỉ
+POST {{host}}/api/users/me/addresses
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "receiverName": "Trần Văn An",
+  "phone": "0901234567",
+  "province": "Hà Nội",
+  "district": "Cầu Giấy",
+  "ward": "Dịch Vọng",
+  "street": "12 Trần Thái Tông",
+  "defaultAddress": true
+}
+
+### 5. Danh sách địa chỉ
+GET {{host}}/api/users/me/addresses
+Authorization: Bearer {{token}}
+
+### 6. Đăng nhập admin
+# @name loginAdmin
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "admin@sportshop.local", "password": "Admin@12345" }
+
+###
+@adminToken = {{loginAdmin.response.body.token}}
+
+### 7. Admin xem danh sách người dùng
+GET {{host}}/api/admin/users?page=0&size=10
+Authorization: Bearer {{adminToken}}
+
+### 8. Khách gọi API admin (phải bị 403)
+GET {{host}}/api/admin/users
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIiwiaWF0IjoxNzkyNzM2NTgyLCJleHAiOjE3OTI4MjI5ODJ9.LOjH-RssECehddQryo35b1csTN03z-r2WRB4swnLOFE
+### 9. Quên mật khẩu: yêu cầu OTP (kiểm tra hộp thư Gmail của email này)
+POST {{host}}/api/auth/forgot-password
+Content-Type: application/json
+
+{ "email": "email_that_cua_ban@gmail.com" }
+
+### 10. Đặt lại mật khẩu (thay 123456 bằng OTP nhận được)
+POST {{host}}/api/auth/reset-password
+Content-Type: application/json
+
+{ "email": "email_that_cua_ban@gmail.com", "otp": "123456", "newPassword": "matkhaumoi123" }
+
+### 11. Đăng nhập Google (dán idToken vào)
+POST {{host}}/api/auth/google
+Content-Type: application/json
+
+{  "idToken" : "eyJhbGciOiJSUzI1NiIsImtpZCI6Ijk0M2EzYTVkN2Q5MTk2MjVhNDU0ZTQ4OWI3NWMyOWFkYWI1N2FjYmEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2FjY291bnRzLmdvb2dsZS5jb20iLCJhenAiOiIyMDI4MDE1ODY0NjItOHJwZ2Y2YzFhcWFhMzNqMDJzZWU3MTgyNDI3dTRmZHUuYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLCJhdWQiOiIyMDI4MDE1ODY0NjItOHJwZ2Y2YzFhcWFhMzNqMDJzZWU3MTgyNDI3dTRmZHUuYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLCJzdWIiOiIxMDEzNTgyNjMyMzkxNzA5Mjc0ODYiLCJlbWFpbCI6ImRvbmdnaWFiYW8wNjAzMDRAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImF0X2hhc2giOiJNSnc5ODF5UkZHUlpmM1pmSDZnWjVnIiwiaWF0IjoxNzkyNzM2MDQ2LCJleHAiOjE3OTI3Mzk2NDZ9.o2ctlM7cSmIAF4V4FiaLzfKSY15K6MAUWT5IlFu1X8h2rFzxngByJiaBDaBN9yiVW0Olxiltnbm-vD9bNJ-PHxC87mnJU-eiW3OIxlNc4Wmt_i-_CPIsjjOh34gf4SB8gmmg2yimqRq0GSXg83RxlAMQxtdU9DxU1f0RFhhVzlZ8qFWVcUPGL8DTeeOzWwC9VUQoMgOcDd37dqAAF0Ozz3WuqVjE2OByaLbDvzyl3sbWTEX6SAzwdKacBXv8sGpUPPGZkSIbMvzRlhWxVNPQeE9VPhQ1aJzNR0GRRS-lF0d53mNvtTW8nSsceHDr7l9rtH_DFu-dAwPODJcjXAQxQQ" }
+@admin = <JWT admin>
+
+### Tạo danh mục cha, rồi con
+POST {{host}}/api/admin/categories
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "name": "Áo" }
+
+###
+POST {{host}}/api/admin/categories
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "name": "Áo thun", "parentId": 1 }
+
+### Thương hiệu
+POST {{host}}/api/admin/brands
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "name": "Nike" }
+
+### Sản phẩm
+POST {{host}}/api/admin/products
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "name": "Áo thun chạy bộ Dri-FIT", "basePrice": 450000, "brandId": 1, "categoryId": 2, "gender": "MEN", "sport": "running" }
+
+### Biến thể
+POST {{host}}/api/admin/products/1/variants
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "sku": "NIKE-DF-M-BLK", "size": "M", "color": "Đen" }
+
+### Khách tìm kiếm (lọc theo danh mục cha vẫn ra sản phẩm của danh mục con)
+GET {{host}}/api/products?categoryId=1&gender=MEN&size=M&minPrice=100000&maxPrice=600000&sort=price_asc&page=0&limit=12
+
+### Ẩn sản phẩm, khách sẽ không thấy nữa
+PATCH {{host}}/api/admin/products/1/active?value=false
+Authorization: Bearer {{admin}}
+### ================= CATALOG (dùng adminToken) =================
+
+### 1. Tạo danh mục cha
+# @name cat1
+POST {{host}}/api/staff/categories
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "name": "Áo thể thao" }
+
+###
+@catId = {{cat1.response.body.id}}
+
+### 2. Tạo danh mục con
+POST {{host}}/api/staff/categories
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "name": "Áo thun", "parentId": {{catId}} }
+
+### 3. Tạo thương hiệu
+# @name brand1
+POST {{host}}/api/staff/brands
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "name": "Nike" }
+
+###
+@brandId = {{brand1.response.body.id}}
+
+### 4. Tạo sản phẩm kèm biến thể (tồn kho ban đầu = 0)
+# @name prod1
+POST {{host}}/api/staff/products
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Áo thun Nike Dri-FIT Pro",
+  "description": "Áo chạy bộ thấm hút mồ hôi",
+  "categoryId": {{catId}},
+  "brandId": {{brandId}},
+  "gender": "MEN",
+  "sportType": "Chạy bộ",
+  "price": 450000,
+  "variants": [
+    { "sku": "NK-PRO-BK-M", "size": "M", "color": "Đen" },
+    { "sku": "NK-PRO-BK-L", "size": "L", "color": "Đen" }
+  ]
+}
+
+###
+@productId = {{prod1.response.body.id}}
+@variantId = {{prod1.response.body.variants[0].id}}
+
+### 5. Nhập kho cho biến thể đầu tiên
+POST {{host}}/api/staff/inventory/import
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "variantId": {{variantId}}, "quantity": 20, "note": "Nhập lô đầu" }
+
+### 6. Điều chỉnh kho sau kiểm kê (trừ 2 cái hỏng)
+POST {{host}}/api/staff/inventory/adjust
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "variantId": {{variantId}}, "delta": -2, "note": "Kiểm kê: 2 cái lỗi" }
+
+### 7. Lịch sử xuất nhập
+GET {{host}}/api/staff/inventory/variants/{{variantId}}/movements
+Authorization: Bearer {{adminToken}}
+
+### 8. Hàng sắp hết
+GET {{host}}/api/staff/inventory/low-stock?threshold=5
+Authorization: Bearer {{adminToken}}
+
+### 9. Upload ảnh (đặt file ao.jpg cạnh requests.http)
+POST {{host}}/api/staff/products/{{productId}}/images
+Authorization: Bearer {{adminToken}}
+Content-Type: multipart/form-data; boundary=----Boundary
+
+------Boundary
+Content-Disposition: form-data; name="file"; filename="ao.jpg"
+Content-Type: image/jpeg
+
+< ./ao.jpg
+------Boundary--
+
+### ================= KHÁCH XEM SẢN PHẨM (không cần token) =================
+
+### 10. Cây danh mục
+GET {{host}}/api/categories
+
+### 11. Tìm kiếm và lọc
+GET {{host}}/api/products?keyword=nike&gender=MEN&size=M&color=Đen&minPrice=100000&maxPrice=600000&sort=price_asc&page=0&limit=12
+
+### 12. Chi tiết theo slug
+GET {{host}}/api/products/ao-thun-nike-dri-fit-pro
+
+### 13. Xem ảnh: dán vào trình duyệt http://localhost:8080/uploads/<tên-file-trả-về-ở-bước-9>
+
+### ================= ADMIN CẤP QUYỀN NHÂN VIÊN =================
+
+### 14. Cấp quyền STAFF cho user id 2
+PUT {{host}}/api/admin/users/2/role
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "role": "STAFF" }
+
+### ================= ĐÁNH GIÁ & YÊU THÍCH =================
+### Điều kiện: khách có 1 đơn đã COMPLETED (staff chuyển CONFIRMED -> PACKING -> SHIPPING -> COMPLETED)
+
+### 15. Đánh giá (orderItemId lấy từ items[].id trong chi tiết đơn)
+POST {{host}}/api/reviews
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "orderItemId": 1, "rating": 5, "comment": "Áo mặc thoáng, đúng size" }
+
+### 16. Xem đánh giá sản phẩm (công khai)
+GET {{host}}/api/products/{{productId}}/reviews
+
+### 17. Yêu thích
+POST {{host}}/api/wishlist/{{productId}}
+Authorization: Bearer {{token}}
+
+###
+GET {{host}}/api/wishlist
+Authorization: Bearer {{token}}
+
+###
+DELETE {{host}}/api/wishlist/{{productId}}
+Authorization: Bearer {{token}}
+
+### ================= BÁO CÁO (adminToken) =================
+
+### 18. Doanh thu theo ngày
+GET {{host}}/api/admin/reports/revenue?from=2026-10-01&to=2026-10-31&groupBy=day
+Authorization: Bearer {{adminToken}}
+
+### 19. Doanh thu theo tháng
+GET {{host}}/api/admin/reports/revenue?from=2026-01-01&to=2026-12-31&groupBy=month
+Authorization: Bearer {{adminToken}}
+
+### 20. Đơn theo trạng thái
+GET {{host}}/api/admin/reports/order-status
+Authorization: Bearer {{adminToken}}
+
+### 21. Sản phẩm bán chạy
+GET {{host}}/api/admin/reports/top-products?limit=5
+Authorization: Bearer {{adminToken}}
+
+### 22. Khách mua nhiều
+GET {{host}}/api/admin/reports/top-customers?limit=5
+Authorization: Bearer {{adminToken}}
