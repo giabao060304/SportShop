@@ -1715,6 +1715,444 @@ body {background:#f7f9fd;color:#132847;-webkit-font-smoothing:antialiased}
 @media(max-width:760px){.cs-header-main{height:76px}.cs-search{display:none}.cs-navigation.is-mobile-open{box-shadow:0 15px 28px rgba(5,29,71,.15)}.cs-hero-slider{height:490px}.cs-slide{border-radius:0}.cs-slide-content h1{font-size:clamp(43px,9vw,66px)}.cs-section{padding-top:54px}.cs-category{height:255px;padding:18px;border-radius:13px}.cs-category strong{font-size:28px}.cs-product-grid{gap:12px}.cs-feature{margin-top:50px;border-radius:15px}.cs-league-logo-grid{gap:12px}.cs-league-logo-card summary{min-height:105px}.cs-league-logo-card summary img{height:65px}.cs-accessory-grid>div{padding:18px}.cs-cart{border-radius:0}}
 @media(max-width:450px){.cs-shell{width:calc(100% - 28px)}.cs-category{height:205px;padding:13px}.cs-category strong{font-size:24px}.cs-hero-slider{height:450px}.cs-slide-content h1{font-size:46px}.cs-league-logo-card summary{min-height:95px;padding:12px 25px}.cs-league-logo-card summary img{height:55px}.cs-product-grid .pcard .pname{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cs-app *, .cs-app *::before,.cs-app *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Unified Chelsea blue theme across storefront, checkout, and management pages. */
+:root {
+  --brand: #034694;
+  --brand-d: #002c68;
+  --brand-dark: #002c68;
+  --navy: #071a38;
+  --gold: #d7b56d;
+  --bg: #f5f7fb;
+  --card: #fff;
+  --ink: #17243b;
+  --muted: #64748b;
+  --line: #e1e8f2;
+  --radius: 12px;
+  --premium-gradient: linear-gradient(120deg, #002c68, #034694 58%, #0b63b6);
+  --ss-violet: #034694;
+  --ss-pink: #6fa8e8;
+  --ss-blue: #b8d3f7;
+  --ss-ink: #17243b;
+}
+
+body {
+  color: var(--ink);
+  background: var(--bg);
+}
+
+body a:hover {
+  color: #0b63b6;
+}
+
+::selection {
+  color: #fff;
+  background: #034694;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline-color: #8db9ed;
+  border-color: var(--brand);
+}
+
+.cs-app {
+  background: linear-gradient(180deg, #fff 0%, #f5f8fd 58%, #fff 100%);
+}
+
+.cs-app .btn,
+.cs-app .btn.gold,
+.cs-app .sportshop-vibe .banner {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+.cs-app .btn:hover,
+.cs-app .btn.gold:hover,
+.cs-app .shoplayout .banner:hover {
+  background: var(--brand-d);
+  border-color: var(--brand-d);
+}
+
+.cs-app .btn.ghost {
+  background: #fff;
+  border-color: #cbd9eb;
+  color: var(--brand);
+}
+
+.cs-app .btn.ghost:hover {
+  background: #edf4ff;
+}
+
+.cs-app .cartgrid > .sum {
+  background: linear-gradient(145deg, #034694 0%, #073777 58%, #071a38 100%);
+  box-shadow: 0 22px 50px rgba(3, 70, 148, .2);
+}
+
+.cs-app .cartgrid > .sum .couponbox .btn {
+  background: #071a38;
+  border-color: #071a38;
+}
+
+.cs-app .cartgrid > .sum > .btn.block {
+  background: #fff;
+  color: #034694;
+}
+
+.cs-app .cartgrid > .sum > .btn.block:hover {
+  background: #edf4ff;
+}
+
+.cs-app .detail .gallery .big {
+  background: linear-gradient(145deg, #f3f7fd, #e8f1fc);
+  border-color: #dce7f5;
+}
+
+.cs-app .detail .thumbs img {
+  background: #f3f7fd;
+}
+
+.cs-app .detail .thumbs img.on,
+.cs-app .detail .info .pills button.on,
+.cs-app .detail .sizerow.on {
+  border-color: #034694;
+  background: #edf4ff;
+  color: #034694;
+}
+
+.cs-app .detail .info .bigprice,
+.cs-app .shoplayout .filters.fx .more,
+.cs-app .shoplayout .pcard .price {
+  color: #034694;
+}
+
+.cs-app .detail .actions .btn {
+  background: linear-gradient(110deg, #034694, #0b63b6);
+}
+
+.cs-app .detail .actions .btn.dark {
+  background: #071a38;
+}
+
+.cs-app .detail .pick,
+.cs-app .fx .sz.on {
+  border-color: #c6d9f1;
+  background: #edf4ff;
+  color: #034694;
+}
+
+.cs-app .shoplayout .pcard .pimg {
+  background: linear-gradient(145deg, #f3f7fd, #e7f0fb);
+}
+
+.cs-app .shoplayout .pcard:nth-child(5n + 2) .pimg,
+.cs-app .shoplayout .pcard:nth-child(5n + 3) .pimg,
+.cs-app .shoplayout .pcard:nth-child(5n + 4) .pimg,
+.cs-app .shoplayout .pcard:nth-child(5n) .pimg {
+  background: linear-gradient(145deg, #edf4ff, #dceafb);
+}
+
+.cs-app .shoplayout .filters.fx {
+  border-color: #e1e8f2;
+  box-shadow: 0 10px 28px rgba(9, 39, 88, .05);
+}
+
+.cs-home-premium.cs-home-glow {
+  --glow-ink: #071a38;
+  --glow-violet: #034694;
+  --glow-pink: #6fa8e8;
+  --glow-blue: #4b8fd8;
+  --glow-mint: #b8d3f7;
+  background: linear-gradient(180deg, #fff, #f3f7fd 48%, #fff);
+}
+
+.cs-home-glow .cs-hero-slider {
+  background: #071a38;
+}
+
+.cs-home-glow .cs-hero-slider::after {
+  background: radial-gradient(ellipse at 83% 35%, rgba(64, 132, 205, .2), transparent 38%);
+}
+
+.cs-home-glow .cs-slide-overlay {
+  background: linear-gradient(90deg, rgba(0, 20, 52, .9), rgba(3, 70, 148, .55) 48%, rgba(2, 31, 79, .08));
+}
+
+.cs-home-glow .cs-slide-content h1 em {
+  background: linear-gradient(90deg, #fff, #c8e0ff 65%, #78b5f5);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.cs-home-glow .cs-slide-button,
+.cs-home-glow .cs-slider-arrow:hover,
+.cs-home-glow .cs-slider-dots button.active {
+  background: linear-gradient(110deg, #034694, #0b63b6);
+}
+
+.cs-home-glow .cs-slide-button {
+  border-color: rgba(255, 255, 255, .7);
+  box-shadow: 0 12px 35px rgba(3, 70, 148, .35);
+}
+
+.cs-home-glow .cs-slide-button:hover {
+  box-shadow: 0 18px 40px rgba(3, 70, 148, .45);
+}
+
+.cs-glow-marquee {
+  background: linear-gradient(90deg, #002c68, #034694 55%, #0b63b6);
+  box-shadow: 0 8px 30px rgba(3, 70, 148, .2);
+}
+
+.cs-home-glow .cs-premium-benefits {
+  border-color: #dce7f5;
+  background: #fff;
+}
+
+.cs-home-glow .cs-benefits-inner span,
+.cs-home-glow .cs-premium-heading .cs-eyebrow,
+.cs-home-glow .cs-premium-heading > a,
+.cs-home-glow .cs-glow-intro span {
+  color: #034694;
+}
+
+.cs-home-glow .cs-benefits-inner b {
+  color: #0b63b6;
+}
+
+.cs-home-glow .cs-premium-heading .cs-eyebrow::before,
+.cs-home-glow .cs-category-explore {
+  background: #034694;
+  border-color: #034694;
+}
+
+.cs-home-glow .cs-premium-heading h2 {
+  color: #071a38;
+}
+
+.cs-home-glow .cs-premium-heading > a {
+  border-color: #d2e1f3;
+  box-shadow: 0 6px 20px rgba(9, 39, 88, .08);
+}
+
+.cs-home-glow .cs-premium-heading > a:hover {
+  background: #edf4ff;
+  color: #002c68;
+}
+
+.cs-home-glow .cs-premium-category:nth-child(n) {
+  background: #034694;
+  box-shadow: 0 14px 35px rgba(9, 39, 88, .14);
+}
+
+.cs-home-glow .cs-category-gradient {
+  background: linear-gradient(180deg, rgba(2, 31, 79, .05), rgba(0, 16, 43, .84));
+}
+
+.cs-home-glow .cs-category-number {
+  background: rgba(3, 70, 148, .6);
+}
+
+.cs-home-glow .cs-premium-products::before {
+  background: rgba(99, 157, 224, .2);
+}
+
+.cs-home-glow .cs-product-grid .pcard:nth-child(n) {
+  border-color: #e1e8f2;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(9, 39, 88, .07);
+}
+
+.cs-home-glow .cs-product-grid .pcard:hover {
+  border-color: #b8d3f7;
+  box-shadow: 0 25px 50px rgba(9, 39, 88, .15);
+}
+
+.cs-home-glow .cs-premium-heading > a:hover,
+.cs-home-glow .cs-product-grid .pcard .price {
+  color: #034694;
+}
+
+.cs-app .sportshop-vibe {
+  --pop-blue: #034694;
+  --pop-purple: #034694;
+  --pop-pink: #6fa8e8;
+  --pop-orange: #d7b56d;
+  --pop-green: #0b63b6;
+  --pop-ink: #17243b;
+  --pop-muted: #64748b;
+  color: #17243b;
+  background:
+    radial-gradient(circle at 5% 5%, #edf4ff 0, transparent 30%),
+    radial-gradient(circle at 95% 15%, #e8f1fc 0, transparent 28%),
+    #f5f7fb;
+}
+
+.cs-app .sportshop-vibe .crumbs a,
+.cs-app .sportshop-vibe .filters .opt:hover,
+.cs-app .sportshop-vibe .filters .more,
+.cs-app .sportshop-vibe .pcard .wishlink,
+.cs-app .sportshop-vibe .pcard .wishlink:hover {
+  color: #034694;
+}
+
+.cs-app .sportshop-vibe .banner {
+  border-color: rgba(255, 255, 255, .25);
+  background:
+    radial-gradient(circle at 88% 10%, rgba(120, 181, 245, .3), transparent 32%),
+    linear-gradient(120deg, #071a38, #034694 62%, #0b63b6);
+  box-shadow: 0 20px 45px rgba(3, 70, 148, .2);
+}
+
+.cs-app .sportshop-vibe .filters {
+  border-color: #e1e8f2;
+  box-shadow: 0 12px 35px rgba(9, 39, 88, .07);
+}
+
+.cs-app .sportshop-vibe .filters h4::before {
+  background: linear-gradient(180deg, #034694, #4b8fd8);
+}
+
+.cs-app .sportshop-vibe .filters .opt:hover {
+  background: #edf4ff;
+}
+
+.cs-app .sportshop-vibe .filters .opt.on,
+.cs-app .sportshop-vibe .filters .sz.on {
+  border-color: #034694;
+  background: linear-gradient(110deg, #034694, #0b63b6);
+  color: #fff;
+  box-shadow: 0 5px 13px rgba(3, 70, 148, .2);
+}
+
+.cs-app .sportshop-vibe .filters .opt.on .cb {
+  border-color: #034694;
+  background: #034694;
+}
+
+.cs-app .sportshop-vibe .filters .sz:hover {
+  border-color: #8db9ed;
+  background: #edf4ff;
+  color: #034694;
+}
+
+.cs-app .sportshop-vibe .filters .btn.ghost {
+  border-color: #cbd9eb;
+  background: #edf4ff;
+  color: #034694;
+}
+
+.cs-app .sportshop-vibe .filters .btn.ghost:hover {
+  background: #dceafb;
+}
+
+.cs-app .sportshop-vibe .between {
+  border-color: #e1e8f2;
+  box-shadow: 0 6px 25px rgba(9, 39, 88, .05);
+}
+
+.cs-app .sportshop-vibe .between b {
+  color: #173a68;
+}
+
+.cs-app .sportshop-vibe .between select {
+  border-color: #d3dfef;
+  background: #f5f8fc;
+  color: #173a68;
+}
+
+.cs-app .sportshop-vibe .pcard {
+  border-color: #e1e8f2;
+  box-shadow: 0 10px 30px rgba(9, 39, 88, .07);
+}
+
+.cs-app .sportshop-vibe .pcard:hover {
+  border-color: #b8d3f7;
+  box-shadow: 0 20px 40px rgba(9, 39, 88, .14);
+}
+
+.cs-app .sportshop-vibe .pcard .pimg,
+.cs-app .sportshop-vibe .pcard:nth-child(n) .pimg {
+  background: linear-gradient(145deg, #f8fbff, #e8f1fc);
+}
+
+.cs-app .sportshop-vibe .pcard .price,
+.cs-app .sportshop-vibe .pcard .price.sale {
+  color: #034694 !important;
+}
+
+.cs-app .sportshop-vibe .pcard .offtag {
+  background: #edf4ff;
+  color: #034694;
+}
+
+.cs-app .sportshop-vibe .pcard .btn.sm {
+  border: 0;
+  background: linear-gradient(110deg, #034694, #0b63b6);
+  color: #fff;
+  box-shadow: 0 6px 15px rgba(3, 70, 148, .2);
+}
+
+.cs-app .sportshop-vibe .pcard .btn.sm:hover {
+  background: linear-gradient(110deg, #002c68, #034694);
+  box-shadow: 0 9px 22px rgba(3, 70, 148, .3);
+}
+
+.cs-app .sportshop-vibe .pcard .hot,
+.cs-app .sportshop-vibe .pcard .new-badge {
+  background: linear-gradient(120deg, #034694, #0b63b6);
+  box-shadow: 0 5px 12px rgba(3, 70, 148, .2);
+}
+
+.cs-app .sportshop-vibe .pagination button:hover {
+  border-color: #8db9ed;
+  background: #edf4ff;
+  color: #034694;
+}
+
+.cs-dash-app {
+  background: #f5f7fb;
+}
+
+.cs-dash-content .card {
+  border-color: #e1e8f2;
+  box-shadow: 0 8px 26px rgba(9, 39, 88, .06);
+}
+
+.cs-dash-content .table th {
+  background: #edf4ff;
+  color: #173a68;
+}
+
+.cs-dash-content .toolbar .btn,
+.cs-dash-content .form .btn {
+  background: #034694;
+  border-color: #034694;
+}
+
+.cs-dash-content .toolbar .btn:hover,
+.cs-dash-content .form .btn:hover {
+  background: #002c68;
+  border-color: #002c68;
+}
+
+.cs-dash-content input:focus,
+.cs-dash-content select:focus,
+.cs-dash-content textarea:focus {
+  outline-color: #8db9ed;
+  border-color: #034694;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-home-glow *,
+  .cs-home-glow *::before,
+  .cs-home-glow *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
 /* SPORTSHOP — HOME PREMIUM 2.0
    Thêm vào CUỐI src/chelsea.css; giữ CSS hiện có. */
 .cs-home-premium{--hp-blue:#034694;--hp-navy:#071b3a;--hp-electric:#1678e9;--hp-gold:#d7b56d;--hp-muted:#65748b;background:linear-gradient(180deg,#fff 0%,#f7faff 35%,#fff 70%);overflow:hidden}
