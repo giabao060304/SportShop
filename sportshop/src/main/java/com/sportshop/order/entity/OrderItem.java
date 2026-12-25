@@ -1,5 +1,7 @@
 package com.sportshop.order.entity;
 
+import com.sportshop.catalog.entity.ProductVariant;
+import com.sportshop.common.exception.BusinessException;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -62,4 +64,25 @@ public class OrderItem {
 
     @Column(name = "print_description", length = 255)
     private String printDescription;
+
+    public static OrderItem snapshot(ProductVariant variant, int quantity) {
+        if (variant == null || !variant.isActive() || !variant.getProduct().isActive()) {
+            throw new BusinessException("Giỏ hàng có sản phẩm đã ngừng bán");
+        }
+        if (quantity <= 0) {
+            throw new BusinessException("Số lượng sản phẩm không hợp lệ");
+        }
+        return OrderItem.builder()
+                .variantId(variant.getId())
+                .productName(variant.getProduct().getName())
+                .size(variant.getSize())
+                .color(variant.getColor())
+                .unitPrice(variant.getProduct().getPrice())
+                .quantity(quantity)
+                .build();
+    }
+
+    public BigDecimal lineTotal() {
+        return unitPrice.multiply(BigDecimal.valueOf(quantity));
+    }
 }

@@ -1,7 +1,6 @@
 package com.sportshop.common.config;
 
 import com.sportshop.user.security.JwtAuthenticationFilter;
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -20,16 +19,10 @@ import java.util.List;
 
 @Configuration
 @EnableMethodSecurity // bật @PreAuthorize
-@RequiredArgsConstructor
 public class SecurityConfig {
 
-        private final JwtAuthenticationFilter jwtFilter;
-
-        @Value("${app.cors.allowed-origins}")
-        private String[] allowedOrigins;
-
         @Bean
-        public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        public SecurityFilterChain filterChain(HttpSecurity http, JwtAuthenticationFilter jwtFilter) throws Exception {
                 http
                                 .csrf(csrf -> csrf.disable()) // dùng JWT nên không cần CSRF
                                 .cors(Customizer.withDefaults())
@@ -42,28 +35,18 @@ public class SecurityConfig {
                                                 .permitAll()
                                                 .requestMatchers(HttpMethod.GET, "/api/products/**",
                                                                 "/api/categories/**",
-                                                                "/api/brands/**", "/api/shop-info")
+                                                                "/api/brands/**", "/api/shop-info", "/uploads/**")
                                                 .permitAll()
                                                 .requestMatchers("/api/payments/vnpay-return",
                                                                 "/api/payments/vnpay-ipn")
                                                 .permitAll()
-                                                // ---- theo vai trò ----
-                                                // ---- theo vai trò ----
-                                                .requestMatchers(HttpMethod.GET, "/api/admin/reports/**")
-                                                .hasAnyRole("STAFF", "ADMIN") // THÊM
+                                                // Trang nhân viên chỉ cần thống kê trạng thái đơn.
+                                                .requestMatchers(HttpMethod.GET, "/api/admin/reports/order-status")
+                                                .hasAnyRole("STAFF", "ADMIN")
                                                 .requestMatchers(HttpMethod.PUT, "/api/staff/orders/*/refunded")
-                                                .hasRole("ADMIN") // THÊM
+                                                .hasRole("ADMIN")
                                                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                                                .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                                                .requestMatchers(HttpMethod.GET, "/api/categories", "/api/brands",
-                                                                "/api/products/**",
-                                                                "/uploads/**")
-                                                .permitAll()
                                                 .requestMatchers("/api/staff/**").hasAnyRole("STAFF", "ADMIN")
-                                                .requestMatchers(HttpMethod.GET, "/api/products/**",
-                                                                "/api/categories/**",
-                                                                "/api/brands/**", "/api/shop-info", "/uploads/**")
-                                                .permitAll()
                                                 // ---- còn lại: phải đăng nhập ----
                                                 .anyRequest().authenticated())
                                 .exceptionHandling(e -> e
@@ -84,7 +67,8 @@ public class SecurityConfig {
         }
 
         @Bean
-        public CorsConfigurationSource corsConfigurationSource() {
+        public CorsConfigurationSource corsConfigurationSource(
+                        @Value("${app.cors.allowed-origins}") String[] allowedOrigins) {
                 CorsConfiguration c = new CorsConfiguration();
                 c.setAllowedOriginPatterns(List.of(allowedOrigins));
                 c.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));

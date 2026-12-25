@@ -2,8 +2,6 @@ package com.sportshop.user.service;
 
 import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken;
 import com.google.api.client.googleapis.auth.oauth2.GoogleIdTokenVerifier;
-import com.google.api.client.http.javanet.NetHttpTransport;
-import com.google.api.client.json.gson.GsonFactory;
 import com.sportshop.common.exception.ApiException;
 import com.sportshop.user.dto.AuthDtos.AuthResponse;
 import com.sportshop.user.dto.UserDtos.UserResponse;
@@ -12,39 +10,22 @@ import com.sportshop.user.entity.User;
 import com.sportshop.user.repository.UserRepository;
 import com.sportshop.user.security.JwtService;
 
-import java.io.IOException;
-
-import org.springframework.beans.factory.annotation.Value;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.io.IOException;
 import java.security.GeneralSecurityException;
-import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class GoogleAuthService {
 
     private final GoogleIdTokenVerifier verifier;
     private final UserRepository userRepository;
     private final JwtService jwtService;
 
-    public GoogleAuthService(@Value("${app.google.client-id}") String clientId,
-            UserRepository userRepository,
-            JwtService jwtService) {
-        // setAudience: chỉ chấp nhận token được cấp cho ĐÚNG Client ID của app mình
-        this.verifier = new GoogleIdTokenVerifier.Builder(new NetHttpTransport(), GsonFactory.getDefaultInstance())
-                .setAudience(List.of(clientId))
-                .build();
-        this.userRepository = userRepository;
-        this.jwtService = jwtService;
-    }
-
-    /**
-     * Đăng nhập, nếu chưa có tài khoản thì tự đăng ký.
-     *
-     * @throws java.io.IOException
-     */
     @Transactional
     public AuthResponse login(String idTokenString) {
         GoogleIdToken idToken;

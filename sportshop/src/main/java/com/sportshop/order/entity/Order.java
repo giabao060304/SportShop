@@ -1,5 +1,6 @@
 package com.sportshop.order.entity;
 
+import com.sportshop.common.exception.BusinessException;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -54,6 +55,7 @@ public class Order {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
+    @Setter(AccessLevel.NONE)
     private OrderStatus status;
 
     @Enumerated(EnumType.STRING)
@@ -62,6 +64,7 @@ public class Order {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "payment_status", nullable = false, length = 20)
+    @Setter(AccessLevel.NONE)
     private PaymentStatus paymentStatus;
 
     @Column(name = "expires_at")
@@ -80,6 +83,38 @@ public class Order {
     public void addItem(OrderItem item) {
         item.setOrder(this);
         items.add(item);
+    }
+
+    public void transitionTo(OrderStatus target) {
+        if (target == OrderStatus.CONFIRMED && paymentMethod.requiresPrepayment()
+                && paymentStatus != PaymentStatus.PAID) {
+            throw new BusinessException("Đơn thanh toán online chưa được thanh toán");
+        }
+        if (!status.canTransitionTo(target)) {
+            throw new BusinessException("Không thể chuyển đơn từ " + status + " sang " + target);
+        }
+        status = target;
+        if (target == OrderStatus.COMPLETED && paymentMethod == PaymentMethod.COD) {
+            paymentStatus = PaymentStatus.PAID;
+        }
+    }
+
+    public boolean isPaymentExpired(LocalDateTime now) {
+        return status == OrderStatus.PENDING && paymentMethod.requiresPrepayment()
+                && paymentStatus == PaymentStatus.UNPAID && expiresAt != null && expiresAt.isBefore(now);
+    }
+
+    public void markPaid() {
+        paymentStatus = PaymentStatus.PAID;
+    }
+
+    public void markRefunded() {
+        boolean refundable = status == OrderStatus.CANCELLED || status == OrderStatus.DELIVERY_FAILED
+                || status == OrderStatus.RETURNED;
+        if (!refundable || paymentStatus != PaymentStatus.PAID) {
+            throw new BusinessException("Chỉ hoàn tiền cho đơn đã hủy, giao thất bại hoặc đã trả hàng và đã thanh toán");
+        }
+        paymentStatus = PaymentStatus.REFUNDED;
     }
 
     @PrePersist

@@ -1,8 +1,8 @@
-
 package com.sportshop.payment.controller;
 
 import com.sportshop.payment.dto.PaymentDtos.*;
 import com.sportshop.payment.service.PaymentService;
+import com.sportshop.payment.service.VietQrService;
 import com.sportshop.user.security.CurrentUser;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -19,13 +19,14 @@ import java.util.Map;
 public class PaymentController {
 
     private final PaymentService paymentService;
+    private final VietQrService vietQrService;
 
     @GetMapping("/{orderId}/vietqr")
-    public Map<String, Object> vietQr(
+    public VietQrResponse vietQr(
             @AuthenticationPrincipal CurrentUser me,
             @PathVariable Long orderId) {
 
-        return paymentService.getVietQr(me.id(), orderId);
+        return vietQrService.generate(me.id(), orderId);
     }
 
     @PostMapping("/{orderId}/vnpay-url")

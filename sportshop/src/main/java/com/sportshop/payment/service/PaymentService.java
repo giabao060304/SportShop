@@ -1,4 +1,3 @@
-
 package com.sportshop.payment.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -11,7 +10,7 @@ import com.sportshop.order.entity.OrderStatus;
 import com.sportshop.order.entity.PaymentMethod;
 import com.sportshop.order.entity.PaymentStatus;
 
-import com.sportshop.order.service.OrderService;
+import com.sportshop.order.service.OrderQueryService;
 import com.sportshop.order.service.OrderStatusService;
 
 import com.sportshop.payment.dto.PaymentDtos.*;
@@ -23,13 +22,10 @@ import com.sportshop.payment.repository.PaymentRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.math.BigDecimal;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
+import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.Map;
 
@@ -39,27 +35,11 @@ import java.util.Map;
 public class PaymentService {
 
         private final PaymentRepository paymentRepository;
-        private final OrderService orderService;
+        private final OrderQueryService orderQueries;
         private final OrderStatusService orderStatusService;
         private final VnPayGateway gateway;
         private final ObjectMapper objectMapper;
-
-        // ==========================================
-        // THÔNG TIN NGÂN HÀNG TPBANK
-        // ==========================================
-
-        @Value("${app.payment.bank.bin:970423}")
-        private String bankBin;
-
-        @Value("${app.payment.bank.account:75822333333}")
-        private String bankAccount;
-
-        @Value("${app.payment.bank.name:DONG GIA BAO}")
-        private String bankName;
-
-        // ==========================================
-        // KẾT QUẢ XỬ LÝ THANH TOÁN
-        // ==========================================
+        private final Clock clock;
 
         public record ProcessResult(
                         String rspCode,
@@ -67,79 +47,13 @@ public class PaymentService {
                         Payment payment) {
         }
 
-        // ==========================================
-        // THANH TOÁN TPBANK - VIETQR
-        // ==========================================
-
-        @Transactional(readOnly = true)
-        public Map<String, Object> getVietQr(
-                        Long userId,
-                        Long orderId) {
-
-                // Chỉ lấy đơn hàng thuộc người dùng
-                Order order = orderService.getOwnedEntity(
-                                orderId,
-                                userId);
-
-                // Kiểm tra phương thức thanh toán
-                if (order.getPaymentMethod() != PaymentMethod.BANK_TRANSFER) {
-                        throw new BusinessException(
-                                        "Đơn hàng không sử dụng chuyển khoản ngân hàng");
-                }
-
-                // Lấy số tiền chính thức từ đơn hàng
-                BigDecimal amount = order.getTotalAmount();
-
-                if (amount == null ||
-                                amount.signum() <= 0) {
-                        throw new BusinessException(
-                                        "Số tiền thanh toán không hợp lệ");
-                }
-
-                // Nội dung chuyển khoản duy nhất theo ID đơn
-                String transferContent = "SPORTSHOP" + order.getId();
-
-                // Tạo URL ảnh VietQR TPBank
-                String qrUrl = "https://img.vietqr.io/image/"
-                                + bankBin
-                                + "-"
-                                + bankAccount
-                                + "-compact2.png"
-                                + "?amount="
-                                + amount.toBigIntegerExact()
-                                + "&addInfo="
-                                + URLEncoder.encode(
-                                                transferContent,
-                                                StandardCharsets.UTF_8)
-                                + "&accountName="
-                                + URLEncoder.encode(
-                                                bankName,
-                                                StandardCharsets.UTF_8);
-
-                // Trả dữ liệu cho frontend
-                return Map.of(
-                                "orderId", order.getId(),
-                                "amount", amount,
-                                "bankBin", bankBin,
-                                "bankAccount", bankAccount,
-                                "bankName", bankName,
-                                "transferContent", transferContent,
-                                "qrUrl", qrUrl,
-                                "paymentStatus",
-                                order.getPaymentStatus().name());
-        }
-
-        // ==========================================
-        // VNPAY - GIỮ TƯƠNG THÍCH ĐƠN HÀNG CŨ
-        // ==========================================
-
         @Transactional
         public PaymentUrlResponse createVnPayUrl(
                         Long userId,
                         Long orderId,
                         String ip) {
 
-                Order order = orderService.getOwnedEntity(
+                Order order = orderQueries.getOwnedEntity(
                                 orderId,
                                 userId);
 
@@ -156,7 +70,7 @@ public class PaymentService {
                 if (order.getStatus() != OrderStatus.PENDING
                                 || order.getExpiresAt() == null
                                 || order.getExpiresAt().isBefore(
-                                                LocalDateTime.now())) {
+                                                LocalDateTime.now(clock))) {
                         throw new BusinessException(
                                         "Đơn hàng đã hết hạn thanh toán hoặc đã hủy");
                 }
@@ -274,7 +188,7 @@ public class PaymentService {
                                         params.get("vnp_TransactionNo"));
 
                         payment.setPaidAt(
-                                        LocalDateTime.now());
+                                        LocalDateTime.now(clock));
 
                         orderStatusService.markPaid(
                                         payment.getOrderId());

@@ -1,11 +1,10 @@
-
 package com.sportshop.review.service;
 
 import com.cloudinary.Cloudinary;
 import com.cloudinary.utils.ObjectUtils;
 import com.sportshop.common.exception.BusinessException;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -16,29 +15,11 @@ import java.util.UUID;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
 @ConditionalOnProperty(name = "app.storage.provider", havingValue = "cloudinary")
 public class ReviewCloudinaryService {
 
     private final Cloudinary cloudinary;
-
-    public ReviewCloudinaryService(
-            @Value("${app.storage.cloudinary.cloud-name:}") String cloudName,
-            @Value("${app.storage.cloudinary.api-key:}") String apiKey,
-            @Value("${app.storage.cloudinary.api-secret:}") String apiSecret) {
-
-        if (cloudName.isBlank()
-                || apiKey.isBlank()
-                || apiSecret.isBlank()) {
-            throw new IllegalStateException(
-                    "Thiếu cấu hình Cloudinary");
-        }
-
-        cloudinary = new Cloudinary(ObjectUtils.asMap(
-                "cloud_name", cloudName,
-                "api_key", apiKey,
-                "api_secret", apiSecret,
-                "secure", true));
-    }
 
     public UploadedReviewMedia upload(MultipartFile file) {
         if (file == null || file.isEmpty()) {

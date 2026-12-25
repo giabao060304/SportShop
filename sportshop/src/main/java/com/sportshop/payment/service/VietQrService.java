@@ -1,105 +1,44 @@
-
 package com.sportshop.payment.service;
 
 import com.sportshop.common.exception.BusinessException;
 import com.sportshop.order.entity.Order;
-import com.sportshop.order.entity.OrderStatus;
 import com.sportshop.order.entity.PaymentMethod;
-import com.sportshop.order.entity.PaymentStatus;
-import com.sportshop.order.service.OrderService;
+import com.sportshop.order.service.OrderQueryService;
+import com.sportshop.payment.dto.PaymentDtos.VietQrResponse;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.time.LocalDateTime;
 
 @Service
 @RequiredArgsConstructor
+@EnableConfigurationProperties(BankProperties.class)
 public class VietQrService {
 
-    private final OrderService orderService;
+    private final OrderQueryService orderQueries;
+    private final BankProperties bank;
 
-    @Value("${app.payment.bank.bin}")
-    private String bankBin;
-
-    @Value("${app.payment.bank.account}")
-    private String accountNumber;
-
-    @Value("${app.payment.bank.name}")
-    private String accountName;
-
-    public record VietQrResponse(
-            Long orderId,
-            String orderCode,
-            String bankName,
-            String accountNumber,
-            String accountName,
-            BigDecimal amount,
-            String transferContent,
-            String qrUrl,
-            LocalDateTime expiresAt,
-            String paymentStatus) {
-    }
-
+    @Transactional(readOnly = true)
     public VietQrResponse generate(Long userId, Long orderId) {
-
-        Order order = orderService.getOwnedEntity(orderId, userId);
-
+        Order order = orderQueries.getOwnedEntity(orderId, userId);
         if (order.getPaymentMethod() != PaymentMethod.BANK_TRANSFER) {
-            throw new BusinessException(
-                    "Đơn hàng không sử dụng chuyển khoản ngân hàng");
+            throw new BusinessException("Đơn hàng không sử dụng chuyển khoản ngân hàng");
         }
-
-        if (order.getPaymentStatus() == PaymentStatus.PAID) {
-            throw new BusinessException("Đơn hàng đã thanh toán");
-        }
-
-        if (order.getStatus() != OrderStatus.PENDING) {
-            throw new BusinessException("Đơn hàng không còn chờ thanh toán");
-        }
-
-        if (order.getExpiresAt() != null
-                && !order.getExpiresAt().isAfter(LocalDateTime.now())) {
-            throw new BusinessException("Đơn hàng đã hết hạn thanh toán");
-        }
-
         BigDecimal amount = order.getTotalAmount();
-
-        if (amount == null
-                || amount.signum() <= 0
-                || amount.stripTrailingZeros().scale() > 0) {
+        if (amount == null || amount.signum() <= 0 || amount.stripTrailingZeros().scale() > 0) {
             throw new BusinessException("Số tiền thanh toán không hợp lệ");
         }
 
-        String transferContent = "SPORTSHOP" + order.getId();
-
-        String qrUrl = String.format(
-                "https://img.vietqr.io/image/%s-%s-compact2.png"
-                        + "?amount=%s&addInfo=%s&accountName=%s",
-                bankBin,
-                accountNumber,
-                amount.toBigIntegerExact(),
-                encode(transferContent),
-                encode(accountName));
-
-        return new VietQrResponse(
-                order.getId(),
-                order.getOrderCode(),
-                "TPBank",
-                accountNumber,
-                accountName,
-                amount,
-                transferContent,
-                qrUrl,
-                order.getExpiresAt(),
-                order.getPaymentStatus().name());
-    }
-
-    private String encode(String value) {
-        return URLEncoder.encode(
-                value, StandardCharsets.UTF_8);
+        String content = "SPORTSHOP" + order.getId();
+        String qrUrl = "https://img.vietqr.io/image/%s-%s-compact2.png?amount=%s&addInfo=%s&accountName=%s"
+                .formatted(bank.bin(), bank.account(), amount.toBigIntegerExact(),
+                        URLEncoder.encode(content, StandardCharsets.UTF_8),
+                        URLEncoder.encode(bank.name(), StandardCharsets.UTF_8));
+        return new VietQrResponse(order.getId(), amount, bank.bin(), bank.account(), bank.name(),
+                content, qrUrl, order.getPaymentStatus().name());
     }
 }

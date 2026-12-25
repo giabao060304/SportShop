@@ -47,7 +47,7 @@ public class BankTransferConfirmationService {
                     "Đơn hàng đã hết hiệu lực hoặc đã được xử lý");
         }
 
-        order.setPaymentStatus(PaymentStatus.PAID);
+        order.markPaid();
 
         historyRepository.save(
                 OrderStatusHistory.builder()

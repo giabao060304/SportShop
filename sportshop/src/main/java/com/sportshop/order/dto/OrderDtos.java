@@ -31,7 +31,7 @@ public final class OrderDtos {
         public static OrderItemResponse from(OrderItem i) {
             return new OrderItemResponse(i.getId(), i.getVariantId(), i.getProductName(), i.getSize(),
                     i.getColor(), i.getUnitPrice(), i.getQuantity(),
-                    i.getUnitPrice().multiply(BigDecimal.valueOf(i.getQuantity())),
+                    i.lineTotal(),
                     i.getPrintingType() == null ? "NONE" : i.getPrintingType(), i.getPrintName(),
                     i.getPrintNumber(), i.getPrintDescription());
         }

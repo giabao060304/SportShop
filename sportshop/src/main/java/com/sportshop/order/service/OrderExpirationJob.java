@@ -10,6 +10,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
+import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -20,11 +21,12 @@ public class OrderExpirationJob {
 
     private final OrderRepository orderRepository;
     private final OrderStatusService orderStatusService;
+    private final Clock clock;
 
     @Scheduled(fixedDelayString = "${app.order.expire-check-ms:60000}")
     public void cancelExpiredOrders() {
         List<Long> ids = orderRepository.findExpiredIds(OrderStatus.PENDING, PaymentMethod.VNPAY,
-                PaymentStatus.UNPAID, LocalDateTime.now(), PageRequest.of(0, 50));
+                PaymentStatus.UNPAID, LocalDateTime.now(clock), PageRequest.of(0, 50));
 
         for (Long id : ids) {
             try {

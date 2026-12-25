@@ -1,7 +1,6 @@
 package com.sportshop.user.service;
 
 import com.sportshop.common.exception.ApiException;
-import com.sportshop.common.exception.BusinessException;
 import com.sportshop.common.exception.ConflictException;
 import com.sportshop.user.dto.AuthDtos.*;
 import com.sportshop.user.dto.UserDtos.UserResponse;
@@ -52,10 +51,6 @@ public class AuthService {
         User user = userRepository.findByEmail(email)
                 .filter(u -> passwordEncoder.matches(req.password(), u.getPassword()))
                 .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "Email hoặc mật khẩu không đúng"));
-        if (user.getPassword() != null
-                && !passwordEncoder.matches(req.password(), user.getPassword())) {
-            throw new BusinessException("Mật khẩu cũ không đúng");
-        }
         if (!user.isEnabled()) {
             throw new ApiException(HttpStatus.FORBIDDEN, "Tài khoản đã bị khóa");
         }

@@ -118,7 +118,7 @@ public class ReturnService {
             stockService.increase(it.getVariantId(), it.getQuantity(), o.getId(), StockReason.RETURN);
         }
         OrderStatus from = o.getStatus();
-        o.setStatus(OrderStatus.RETURNED);
+        o.transitionTo(OrderStatus.RETURNED);
         String n = "Chấp nhận trả hàng"
                 + (o.getPaymentStatus() == PaymentStatus.PAID ? " (cần hoàn tiền cho khách)" : "");
         historyRepository.save(OrderStatusHistory.builder()

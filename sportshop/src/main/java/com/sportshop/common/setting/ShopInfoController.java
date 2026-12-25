@@ -11,6 +11,7 @@ import java.math.BigDecimal;
 public class ShopInfoController {
 
     private final SettingService settings;
+    private final ShippingPolicy shipping;
 
     public record ShopInfo(String name, String phone, BigDecimal shippingFee, BigDecimal freeShipThreshold) {
     }
@@ -20,7 +21,7 @@ public class ShopInfoController {
         return new ShopInfo(
                 settings.getString("SHOP_NAME", "Sport Shop"),
                 settings.getString("SHOP_PHONE", ""),
-                settings.getMoney("SHIPPING_FEE", new BigDecimal("30000")),
-                settings.getMoney("FREE_SHIP_THRESHOLD", new BigDecimal("1000000")));
+                shipping.standardFee(),
+                shipping.freeShippingThreshold());
     }
 }

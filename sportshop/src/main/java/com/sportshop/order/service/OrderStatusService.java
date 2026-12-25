@@ -1,4 +1,3 @@
-
 package com.sportshop.order.service;
 
 import com.sportshop.common.exception.BusinessException;
@@ -17,6 +16,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Clock;
 import java.time.LocalDateTime;
 
 @Slf4j
@@ -28,6 +28,7 @@ public class OrderStatusService {
     private final OrderStatusHistoryRepository historyRepository;
     private final StockService stockService;
     private final CouponService couponService;
+    private final Clock clock;
 
     /**
      * STAFF / ADMIN thay đổi trạng thái đơn hàng.
@@ -70,16 +71,6 @@ public class OrderStatusService {
         if (target == OrderStatus.DELIVERY_FAILED) {
             markDeliveryFailed(o, staffId, note);
             return OrderResponse.from(o);
-        }
-
-        // Thanh toán online phải hoàn tất trước khi xác nhận.
-        if (target == OrderStatus.CONFIRMED
-                && (o.getPaymentMethod() == PaymentMethod.VNPAY
-                        || o.getPaymentMethod() == PaymentMethod.BANK_TRANSFER)
-                && o.getPaymentStatus() != PaymentStatus.PAID) {
-
-            throw new BusinessException(
-                    "Đơn thanh toán online chưa được thanh toán");
         }
 
         String statusNote = note;
@@ -130,20 +121,6 @@ public class OrderStatusService {
                 staffId,
                 statusNote);
 
-        /*
-         * COD: ghi nhận khách đã thanh toán khi hãng vận chuyển
-         * xác nhận giao thành công.
-         *
-         * Lưu ý: PAID ở đây biểu thị khách đã trả tiền COD,
-         * không có nghĩa tiền đã được hãng vận chuyển
-         * đối soát và chuyển về tài khoản cửa hàng.
-         */
-        if (target == OrderStatus.COMPLETED
-                && o.getPaymentMethod() == PaymentMethod.COD) {
-
-            o.setPaymentStatus(PaymentStatus.PAID);
-        }
-
         return OrderResponse.from(o);
     }
 
@@ -185,7 +162,7 @@ public class OrderStatusService {
             return;
         }
 
-        o.setPaymentStatus(PaymentStatus.PAID);
+        o.markPaid();
 
         String note = "Thanh toán VNPay thành công";
 
@@ -218,20 +195,7 @@ public class OrderStatusService {
 
         Order o = lock(orderId);
 
-        boolean refundable = o.getStatus() == OrderStatus.CANCELLED
-                || o.getStatus() == OrderStatus.DELIVERY_FAILED
-                || o.getStatus() == OrderStatus.RETURNED;
-
-        if (!refundable
-                || o.getPaymentStatus() != PaymentStatus.PAID) {
-
-            throw new BusinessException(
-                    "Chỉ hoàn tiền cho đơn đã hủy, "
-                            + "giao thất bại hoặc đã trả hàng "
-                            + "và đã thanh toán");
-        }
-
-        o.setPaymentStatus(PaymentStatus.REFUNDED);
+        o.markRefunded();
 
         historyRepository.save(
                 OrderStatusHistory.builder()
@@ -253,14 +217,7 @@ public class OrderStatusService {
 
         Order o = lock(orderId);
 
-        boolean expired = o.getStatus() == OrderStatus.PENDING
-                && (o.getPaymentMethod() == PaymentMethod.VNPAY
-                        || o.getPaymentMethod() == PaymentMethod.BANK_TRANSFER)
-                && o.getPaymentStatus() == PaymentStatus.UNPAID
-                && o.getExpiresAt() != null
-                && o.getExpiresAt().isBefore(LocalDateTime.now());
-
-        if (!expired) {
+        if (!o.isPaymentExpired(LocalDateTime.now(clock))) {
             return;
         }
 
@@ -290,16 +247,7 @@ public class OrderStatusService {
                             + o.getStatus());
         }
 
-        for (OrderItem it : o.getItems()) {
-
-            stockService.increase(
-                    it.getVariantId(),
-                    it.getQuantity(),
-                    o.getId(),
-                    StockReason.CANCEL);
-        }
-
-        couponService.release(o.getId());
+        restoreStockAndCoupon(o, StockReason.CANCEL);
 
         if (o.getPaymentStatus() == PaymentStatus.PAID) {
             note += " (đã thanh toán, cần hoàn tiền cho khách)";
@@ -323,16 +271,7 @@ public class OrderStatusService {
 
         OrderStatus from = o.getStatus();
 
-        if (!from.canTransitionTo(target)) {
-
-            throw new BusinessException(
-                    "Không thể chuyển đơn từ "
-                            + from
-                            + " sang "
-                            + target);
-        }
-
-        o.setStatus(target);
+        o.transitionTo(target);
 
         historyRepository.save(
                 OrderStatusHistory.builder()
@@ -369,16 +308,7 @@ public class OrderStatusService {
                 + "và nhập thông tin kiểm nhận trước khi "
                 + "đánh dấu giao hàng thất bại");
 
-        for (OrderItem it : o.getItems()) {
-
-            stockService.increase(
-                    it.getVariantId(),
-                    it.getQuantity(),
-                    o.getId(),
-                    StockReason.RETURN);
-        }
-
-        couponService.release(o.getId());
+        restoreStockAndCoupon(o, StockReason.RETURN);
 
         String finalNote = note.trim();
 
@@ -391,6 +321,13 @@ public class OrderStatusService {
                 OrderStatus.DELIVERY_FAILED,
                 staffId,
                 finalNote);
+    }
+
+    private void restoreStockAndCoupon(Order order, StockReason reason) {
+        for (OrderItem item : order.getItems()) {
+            stockService.increase(item.getVariantId(), item.getQuantity(), order.getId(), reason);
+        }
+        couponService.release(order.getId());
     }
 
     /**

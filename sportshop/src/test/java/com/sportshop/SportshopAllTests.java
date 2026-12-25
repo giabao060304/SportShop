@@ -294,8 +294,11 @@ public class SportshopAllTests {
 
     /** Đưa đơn đi hết vòng đời tới COMPLETED. */
     protected void complete(String admin, long orderId) {
-        for (String s : List.of("CONFIRMED", "PACKING", "SHIPPING", "COMPLETED"))
+        for (String s : List.of("CONFIRMED", "PACKING", "READY_TO_SHIP"))
             setStatus(admin, orderId, s, 200);
+        String url = "/api/staff/orders/" + orderId + "/status";
+        put(url, admin, Map.of("status", "SHIPPING", "note", "Mã vận đơn TEST-" + orderId), 200);
+        put(url, admin, Map.of("status", "COMPLETED", "note", "Đã giao cho người nhận"), 200);
     }
 
     protected Map<String, Object> couponBody(String code, String type, long value) {
@@ -935,9 +938,31 @@ public class SportshopAllTests {
             JsonNode o = get("/api/orders/" + id, b.token(), 200);
             assertThat(o.get("status").asText()).isEqualTo("COMPLETED");
             assertThat(o.get("paymentStatus").asText()).isEqualTo("PAID"); // COD: thu tiền khi giao xong
-            assertThat(count("SELECT COUNT(*) FROM order_status_history WHERE order_id = ?", id)).isEqualTo(5);
+            assertThat(count("SELECT COUNT(*) FROM order_status_history WHERE order_id = ?", id)).isEqualTo(6);
 
             setStatus(admin, id, "CANCELLED", 400); // trạng thái cuối không đổi được
+        }
+
+        @Test
+        void vietQr_giuDungCauTrucVaChiChoChuDonXem() {
+            Prod p = product(120_000, 5);
+            Buyer buyer = newBuyer();
+            addToCart(buyer.token(), p.variants().get(0), 2);
+            JsonNode order = placeOrder(buyer, "BANK_TRANSFER", null, 201);
+            long id = order.get("id").asLong();
+            assertThat(order.path("expiresAt").isNull() || order.path("expiresAt").isMissingNode()).isTrue();
+            String path = "/api/payments/" + id + "/vietqr";
+            JsonNode qr = get(path, buyer.token(), 200);
+            assertThat(qr.get("orderId").asLong()).isEqualTo(id);
+            assertThat(qr.get("amount").asLong()).isEqualTo(270_000);
+            assertThat(qr.get("transferContent").asText()).isEqualTo("SPORTSHOP" + id);
+            assertThat(qr.get("paymentStatus").asText()).isEqualTo("UNPAID");
+            assertThat(qr.get("bankName").asText()).isNotBlank();
+            assertThat(qr.get("qrUrl").asText())
+                    .contains(qr.get("bankBin").asText() + "-" + qr.get("bankAccount").asText())
+                    .contains("amount=270000&addInfo=SPORTSHOP" + id);
+            get(path, newBuyer().token(), 404);
+            setStatus(admin, id, "CONFIRMED", 400);
         }
 
         @Test
@@ -1033,7 +1058,10 @@ public class SportshopAllTests {
         void daDongGoi_khongDuocHuy() {
             assertThat(PACKING.canTransitionTo(CANCELLED)).isFalse();
             assertThat(SHIPPING.canTransitionTo(CANCELLED)).isFalse();
-            assertThat(PACKING.canTransitionTo(SHIPPING)).isTrue();
+            assertThat(PACKING.canTransitionTo(SHIPPING)).isFalse();
+            assertThat(PACKING.canTransitionTo(READY_TO_SHIP)).isTrue();
+            assertThat(READY_TO_SHIP.canTransitionTo(CANCELLED)).isFalse();
+            assertThat(READY_TO_SHIP.canTransitionTo(SHIPPING)).isTrue();
         }
 
         @Test
@@ -1894,6 +1922,9 @@ public class SportshopAllTests {
 
             get("/api/staff/inventory/low-stock", u.token(), 200); // cùng token cũ, quyền mới có hiệu lực ngay
             get("/api/admin/users", u.token(), 403);
+            get("/api/admin/reports/order-status", u.token(), 200);
+            get("/api/admin/reports/top-customers", u.token(), 403);
+            get("/api/admin/reports/top-products", u.token(), 403);
             get("/api/admin/reports/revenue", u.token(), 403);
         }
 

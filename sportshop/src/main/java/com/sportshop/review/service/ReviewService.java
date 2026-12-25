@@ -7,7 +7,7 @@ import com.sportshop.common.dto.PageResponse;
 import com.sportshop.common.exception.ConflictException;
 import com.sportshop.common.exception.NotFoundException;
 import com.sportshop.order.dto.PurchasedItem;
-import com.sportshop.order.service.OrderService;
+import com.sportshop.order.service.OrderQueryService;
 import com.sportshop.review.dto.ReviewDtos.*;
 import com.sportshop.review.entity.Review;
 import com.sportshop.review.entity.ReviewMedia;
@@ -35,7 +35,7 @@ public class ReviewService {
     private final ReviewRepository reviewRepository;
     private final ReviewMediaRepository reviewMediaRepository;
 
-    private final OrderService orderService;
+    private final OrderQueryService orderQueries;
     private final VariantLookupService variantLookup;
     private final ProductService productService;
     private final UserService userService;
@@ -47,7 +47,7 @@ public class ReviewService {
     public ReviewResponse create(
             Long userId,
             CreateReviewRequest req) {
-        PurchasedItem item = orderService.getPurchasedItem(
+        PurchasedItem item = orderQueries.getPurchasedItem(
                 userId,
                 req.orderItemId());
 

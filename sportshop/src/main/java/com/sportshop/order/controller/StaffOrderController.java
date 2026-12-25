@@ -4,7 +4,7 @@ import com.sportshop.payment.service.BankTransferConfirmationService;
 import com.sportshop.common.dto.PageResponse;
 import com.sportshop.order.dto.OrderDtos.*;
 import com.sportshop.order.entity.OrderStatus;
-import com.sportshop.order.service.OrderService;
+import com.sportshop.order.service.OrderQueryService;
 import com.sportshop.order.service.OrderStatusService;
 import com.sportshop.user.security.CurrentUser;
 import jakarta.validation.Valid;
@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class StaffOrderController {
 
-    private final OrderService orderService;
+    private final OrderQueryService orderQueries;
     private final OrderStatusService orderStatusService;
     private final BankTransferConfirmationService bankTransferConfirmationService;
 
@@ -41,12 +41,12 @@ public class StaffOrderController {
     public PageResponse<OrderSummary> list(@RequestParam(required = false) OrderStatus status,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
-        return orderService.listAll(status, page, size);
+        return orderQueries.listAll(status, page, size);
     }
 
     @GetMapping("/{id}")
     public OrderResponse detail(@PathVariable Long id) {
-        return orderService.getById(id);
+        return orderQueries.getById(id);
     }
 
     @PutMapping("/{id}/status")
