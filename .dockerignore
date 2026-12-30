@@ -1,0 +1,12 @@
+**
+!SportShop_ChelseaShop_Frontend_Complete/sportshop-fe/package.json
+!SportShop_ChelseaShop_Frontend_Complete/sportshop-fe/package-lock.json
+!SportShop_ChelseaShop_Frontend_Complete/sportshop-fe/index.html
+!SportShop_ChelseaShop_Frontend_Complete/sportshop-fe/vite.config.js
+!SportShop_ChelseaShop_Frontend_Complete/sportshop-fe/src/**
+!SportShop_ChelseaShop_Frontend_Complete/sportshop-fe/public/**
+!sportshop/pom.xml
+!sportshop/src/main/java/**
+!sportshop/src/main/resources/application.properties
+!sportshop/src/main/resources/application-render.properties
+!sportshop/src/main/resources/db/migration/**

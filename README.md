@@ -53,6 +53,8 @@ SportShop/
 
 ## ⚙️ Getting Started
 
+Để triển khai cả giao diện và API lên Render, xem [hướng dẫn Render](RENDER.md).
+
 ### 1. Clone the repository
 
 ```bash

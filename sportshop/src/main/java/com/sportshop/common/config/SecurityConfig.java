@@ -29,6 +29,10 @@ public class SecurityConfig {
                                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                                 .authorizeHttpRequests(auth -> auth
                                                 // ---- công khai ----
+                                                .requestMatchers(HttpMethod.GET, FrontendConfig.ROUTES).permitAll()
+                                                .requestMatchers(HttpMethod.GET, "/index.html", "/assets/**",
+                                                                "/images/**", "/*.svg", "/*.png", "/*.jpg")
+                                                .permitAll()
                                                 .requestMatchers("/api/auth/**").permitAll()
                                                 .requestMatchers("/swagger-ui.html", "/swagger-ui/**",
                                                                 "/v3/api-docs/**")
